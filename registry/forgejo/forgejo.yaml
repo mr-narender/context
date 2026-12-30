@@ -3,6 +3,6 @@ description: "Forgejo Git hosting and Actions"
 repository: https://codeberg.org/forgejo/docs
 
 source:
-  type: git
-  url: https://codeberg.org/forgejo/docs
-  docs_path: docs
+  type: zip
+  url: https://codeberg.org/forgejo/docs/archive/next.zip # their Git access fails for hours at times
+  docs_path: docs/docs
