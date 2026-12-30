@@ -1,0 +1,8 @@
+name: "grdb"
+description: "GRDB SQLite toolkit for Swift"
+repository: https://github.com/groue/GRDB.swift
+
+source:
+  type: git
+  url: https://github.com/groue/GRDB.swift
+  docs_path: GRDB/Documentation.docc

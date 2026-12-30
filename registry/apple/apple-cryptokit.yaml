@@ -1,0 +1,8 @@
+name: "apple-cryptokit"
+description: "Apple CryptoKit"
+repository: https://developer.apple.com/documentation/cryptokit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/cryptokit
+  suffix: .md

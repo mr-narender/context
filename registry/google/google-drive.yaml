@@ -1,0 +1,7 @@
+name: "google-drive"
+description: "Google Drive API"
+repository: https://developers.google.com/workspace/drive
+
+source:
+  type: page-list
+  url: https://developers.google.com/workspace/drive/llms.txt

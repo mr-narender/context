@@ -1,0 +1,8 @@
+name: "apple-xcuiautomation"
+description: "Apple XCUIAutomation UI tests"
+repository: https://developer.apple.com/documentation/xcuiautomation
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/xcuiautomation
+  suffix: .md

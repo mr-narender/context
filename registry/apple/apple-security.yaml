@@ -1,0 +1,9 @@
+name: "apple-security"
+description: "Apple Security and Keychain"
+repository: https://developer.apple.com/documentation/security
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/security
+  suffix: .md
+  max_pages: 5000

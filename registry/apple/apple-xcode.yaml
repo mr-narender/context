@@ -1,0 +1,8 @@
+name: "apple-xcode"
+description: "Apple Xcode"
+repository: https://developer.apple.com/documentation/xcode
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/xcode
+  suffix: .md

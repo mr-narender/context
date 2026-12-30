@@ -1,0 +1,8 @@
+name: "apple-storekit"
+description: "Apple StoreKit in-app purchase"
+repository: https://developer.apple.com/documentation/storekit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/storekit
+  suffix: .md

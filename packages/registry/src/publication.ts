@@ -29,7 +29,7 @@ export async function publicationSkipReason(
   }
   const source = resolveBuildSource(definition, version);
   // An unversioned archive has no immutable source revision to compare.
-  if (!isVersioned(definition) && source.type === "zip") return;
+  if (!isVersioned(definition) && source.type !== "git") return;
   const commit =
     source.type === "git" ? getHeadCommit(source.url, source.ref) : undefined;
   if (existing.build_fingerprint) {

@@ -1,0 +1,8 @@
+name: "alertmanager"
+description: "Prometheus Alertmanager"
+repository: https://github.com/prometheus/alertmanager
+
+source:
+  type: git
+  url: https://github.com/prometheus/alertmanager
+  docs_path: docs

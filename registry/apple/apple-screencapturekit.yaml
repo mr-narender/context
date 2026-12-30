@@ -1,0 +1,8 @@
+name: "apple-screencapturekit"
+description: "Apple ScreenCaptureKit"
+repository: https://developer.apple.com/documentation/screencapturekit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/screencapturekit
+  suffix: .md

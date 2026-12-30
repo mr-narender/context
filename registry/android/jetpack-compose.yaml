@@ -1,0 +1,13 @@
+name: "jetpack-compose"
+description: "Jetpack Compose guides and API"
+repository: https://developer.android.com/develop/ui/compose
+
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt
+  include_paths:
+    - "reference/kotlin/androidx/compose/**"
+    - "develop/ui/compose"
+    - "develop/ui/compose/**"
+  max_pages: 4000

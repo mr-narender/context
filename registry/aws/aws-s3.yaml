@@ -1,0 +1,7 @@
+name: "aws-s3"
+description: "AWS S3 object storage"
+repository: https://docs.aws.amazon.com/AmazonS3/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/llms.txt

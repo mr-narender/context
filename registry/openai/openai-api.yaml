@@ -1,0 +1,7 @@
+name: "openai-api"
+description: "OpenAI API"
+repository: https://developers.openai.com/api/docs
+
+source:
+  type: page-list
+  url: https://developers.openai.com/api/docs/llms.txt

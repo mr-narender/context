@@ -1,0 +1,8 @@
+name: "apple-testing"
+description: "Apple Swift Testing"
+repository: https://developer.apple.com/documentation/testing
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/testing
+  suffix: .md

@@ -1,0 +1,7 @@
+name: "pagerduty"
+description: "PagerDuty user guides and API"
+repository: https://docs.pagerduty.com
+
+source:
+  type: page-list
+  url: https://docs.pagerduty.com/llms.txt

@@ -1,0 +1,8 @@
+name: "cloudflare"
+description: "Cloudflare: DNS, Workers, WAF, R2, Zero Trust"
+repository: https://github.com/cloudflare/cloudflare-docs
+
+source:
+  type: git
+  url: https://github.com/cloudflare/cloudflare-docs
+  docs_path: src/content/docs

@@ -1,0 +1,8 @@
+name: "apple-combine"
+description: "Apple Combine"
+repository: https://developer.apple.com/documentation/combine
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/combine
+  suffix: .md

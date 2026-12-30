@@ -6,7 +6,7 @@
  */
 
 import { mkdirSync, mkdtempSync, renameSync, rmSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, join, relative, resolve, sep } from "node:path";
 import {
   type IngestionDiagnostic,
   IngestionError,
@@ -23,6 +23,8 @@ import {
   isExplicitVersionEntry,
   isVersioned,
   listDefinitions,
+  loadDefinition,
+  type PackageDefinition,
 } from "./definition.js";
 import { formatBuilt } from "./format.js";
 import {
@@ -180,13 +182,29 @@ program
   .option("--dir <path>", "Registry directory", DEFAULT_REGISTRY_DIR)
   .option("--output <path>", "Output directory", "./dist-packages")
   .option("--only <text>", "Only definitions whose registry/name contains this")
+  .option("--files <paths...>", "Only these definition files (absolute)")
   .option("--allow-failures <count>", "Failed definitions to tolerate", "0")
   .action(async (opts) => {
     mkdirSync(opts.output, { recursive: true });
-    const definitions = listDefinitions(opts.dir).filter(
-      (d) => !opts.only || `${d.registry}/${d.name}`.includes(opts.only),
-    );
-    const queue = [...definitions];
+    const definitions: PackageDefinition[] = opts.files
+      ? opts.files.map((file: string) => {
+          const [manager = ""] = relative(opts.dir, file).split(sep);
+          return loadDefinition(file, join(opts.dir, manager));
+        })
+      : listDefinitions(opts.dir).filter(
+          (d) => !opts.only || `${d.registry}/${d.name}`.includes(opts.only),
+        );
+    // One folder is mostly one vendor, and pages of one vendor are paced. Taking
+    // the folders in turn keeps all workers from waiting for the same site.
+    const taken = new Map<string, number>();
+    const queue = definitions
+      .map((def) => {
+        const turn = taken.get(def.registry) ?? 0;
+        taken.set(def.registry, turn + 1);
+        return { def, turn };
+      })
+      .sort((a, b) => a.turn - b.turn)
+      .map(({ def }) => def);
     const failures: string[] = [];
     const worker = async () => {
       for (let def = queue.shift(); def; def = queue.shift()) {
@@ -217,7 +235,7 @@ program
         }
       }
     };
-    await Promise.all(Array.from({ length: 4 }, worker));
+    await Promise.all(Array.from({ length: 8 }, worker));
     console.log(
       `Built ${definitions.length - failures.length} of ${definitions.length}`,
     );

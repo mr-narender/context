@@ -1,0 +1,7 @@
+name: "fly"
+description: "Fly.io"
+repository: https://github.com/superfly/docs
+
+source:
+  type: git
+  url: https://github.com/superfly/docs

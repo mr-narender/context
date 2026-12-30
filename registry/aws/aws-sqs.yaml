@@ -1,0 +1,7 @@
+name: "aws-sqs"
+description: "AWS SQS queues"
+repository: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/llms.txt

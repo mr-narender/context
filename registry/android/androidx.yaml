@@ -1,0 +1,25 @@
+name: "androidx"
+description: "AndroidX libraries: lifecycle, room, navigation, work, datastore, core, test and more"
+repository: https://developer.android.com/reference/kotlin/androidx
+
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt
+  include_paths:
+    - "reference/kotlin/androidx/activity/**"
+    - "reference/kotlin/androidx/biometric/**"
+    - "reference/kotlin/androidx/browser/**"
+    - "reference/kotlin/androidx/camera/**"
+    - "reference/kotlin/androidx/core/**"
+    - "reference/kotlin/androidx/credentials/**"
+    - "reference/kotlin/androidx/datastore/**"
+    - "reference/kotlin/androidx/glance/**"
+    - "reference/kotlin/androidx/health/**"
+    - "reference/kotlin/androidx/hilt/**"
+    - "reference/kotlin/androidx/lifecycle/**"
+    - "reference/kotlin/androidx/navigation/**"
+    - "reference/kotlin/androidx/room/**"
+    - "reference/kotlin/androidx/test/**"
+    - "reference/kotlin/androidx/work/**"
+  max_pages: 4000

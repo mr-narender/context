@@ -1,0 +1,7 @@
+name: "aws-load-balancer"
+description: "AWS Application Load Balancer"
+repository: https://docs.aws.amazon.com/elasticloadbalancing/latest/application
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/llms.txt

@@ -1,0 +1,8 @@
+name: "mattermost"
+description: "Mattermost"
+repository: https://github.com/mattermost/docs
+
+source:
+  type: git
+  url: https://github.com/mattermost/docs
+  docs_path: source

@@ -1,0 +1,7 @@
+name: "aws-vpc"
+description: "AWS VPC networking"
+repository: https://docs.aws.amazon.com/vpc/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/vpc/latest/userguide/llms.txt

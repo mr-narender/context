@@ -1,0 +1,7 @@
+name: "stripe-docs"
+description: "Stripe payments"
+repository: https://docs.stripe.com
+
+source:
+  type: page-list
+  url: https://docs.stripe.com/llms.txt

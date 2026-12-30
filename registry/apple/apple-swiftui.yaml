@@ -1,0 +1,8 @@
+name: "apple-swiftui"
+description: "Apple SwiftUI"
+repository: https://developer.apple.com/documentation/swiftui
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/swiftui
+  suffix: .md

@@ -1,0 +1,8 @@
+name: "pagerduty-incident-response"
+description: "PagerDuty incident response guide"
+repository: https://github.com/PagerDuty/incident-response-docs
+
+source:
+  type: git
+  url: https://github.com/PagerDuty/incident-response-docs
+  docs_path: docs

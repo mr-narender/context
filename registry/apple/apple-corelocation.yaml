@@ -1,0 +1,8 @@
+name: "apple-corelocation"
+description: "Apple Core Location"
+repository: https://developer.apple.com/documentation/corelocation
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/corelocation
+  suffix: .md

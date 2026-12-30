@@ -1,0 +1,8 @@
+name: "psycopg"
+description: "Psycopg 3 PostgreSQL driver"
+repository: https://github.com/psycopg/psycopg
+
+source:
+  type: git
+  url: https://github.com/psycopg/psycopg
+  docs_path: docs

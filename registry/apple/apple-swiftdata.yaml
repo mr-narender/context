@@ -1,0 +1,8 @@
+name: "apple-swiftdata"
+description: "Apple SwiftData"
+repository: https://developer.apple.com/documentation/swiftdata
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/swiftdata
+  suffix: .md

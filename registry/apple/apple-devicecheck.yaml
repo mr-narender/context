@@ -1,0 +1,8 @@
+name: "apple-devicecheck"
+description: "Apple DeviceCheck and App Attest"
+repository: https://developer.apple.com/documentation/devicecheck
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/devicecheck
+  suffix: .md

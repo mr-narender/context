@@ -1,0 +1,7 @@
+name: "aws-mwaa"
+description: "AWS Managed Apache Airflow"
+repository: https://docs.aws.amazon.com/mwaa/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/mwaa/latest/userguide/llms.txt

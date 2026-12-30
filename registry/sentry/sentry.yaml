@@ -1,0 +1,8 @@
+name: "sentry"
+description: "Sentry product and SDKs"
+repository: https://github.com/getsentry/sentry-docs
+
+source:
+  type: git
+  url: https://github.com/getsentry/sentry-docs
+  docs_path: docs

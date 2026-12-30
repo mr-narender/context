@@ -20,6 +20,7 @@ import {
   type VersionedDefinition,
 } from "./definition.js";
 import { downloadHtmlIndex } from "./html-index.js";
+import { resolveBuildSource } from "./source.js";
 import { discoverVersions } from "./version-check.js";
 
 vi.mock("./html-index.js", async (importOriginal) => ({
@@ -72,6 +73,8 @@ describe("HTML index registry integration", () => {
     ]);
     expect(fetchMock).not.toHaveBeenCalled();
     expect(entry?.source).toMatchObject({ concurrency: 4, max_pages: 2000 });
+    // The downloader fills in the version, so the build must pass the template on.
+    expect(resolveBuildSource(def, "258").url).toContain("/{version}/");
   });
 
   it.each([

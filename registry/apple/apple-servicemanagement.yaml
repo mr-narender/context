@@ -1,0 +1,8 @@
+name: "apple-servicemanagement"
+description: "Apple Service Management"
+repository: https://developer.apple.com/documentation/servicemanagement
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/servicemanagement
+  suffix: .md

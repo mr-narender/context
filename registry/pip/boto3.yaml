@@ -1,0 +1,8 @@
+name: "boto3"
+description: "AWS SDK for Python guides"
+repository: https://github.com/boto/boto3
+
+source:
+  type: git
+  url: https://github.com/boto/boto3
+  docs_path: docs/source

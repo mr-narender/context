@@ -1,0 +1,8 @@
+name: "apple-appkit"
+description: "Apple AppKit"
+repository: https://developer.apple.com/documentation/appkit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/appkit
+  suffix: .md

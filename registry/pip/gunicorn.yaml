@@ -1,0 +1,8 @@
+name: "gunicorn"
+description: "Gunicorn"
+repository: https://github.com/benoitc/gunicorn
+
+source:
+  type: git
+  url: https://github.com/benoitc/gunicorn
+  docs_path: docs

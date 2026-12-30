@@ -1,0 +1,8 @@
+name: "apple-musickit"
+description: "Apple MusicKit"
+repository: https://developer.apple.com/documentation/musickit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/musickit
+  suffix: .md

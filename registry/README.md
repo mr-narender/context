@@ -169,6 +169,25 @@ For systemd, `systemd/systemd` contains the versioned reference manuals and
 guides from Git. These are separate sources and packages; `docs_path` selects
 a directory within one Git or ZIP source.
 
+### Page list — for vendors that publish Markdown pages but no docs repository
+
+Use `page-list` (unversioned) when a site serves its pages as Markdown and lists them
+in an `llms.txt`, a sitemap or an Apple framework index:
+
+```yaml
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt            # added to each listed page; leave out when links end in .md
+  include_paths:             # URL paths without the leading slash
+    - "google/play/billing/**"
+```
+
+Only pages on the index's own host are read, query links are ignored, and nothing is
+crawled further. Requests to one host are spaced across the whole run (15 ms, AWS 60 ms
+because it blocks faster readers). More than `max_pages` (default 2,500) or more than
+5% unreadable pages fails the build. For Apple, properties, methods and cases are left
+out: the page of their type already lists them.
 
 ## Excluding parts of a source
 

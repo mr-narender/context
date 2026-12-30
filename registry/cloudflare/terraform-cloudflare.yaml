@@ -1,0 +1,8 @@
+name: "terraform-cloudflare"
+description: "Cloudflare provider for Terraform and OpenTofu"
+repository: https://github.com/cloudflare/terraform-provider-cloudflare
+
+source:
+  type: git
+  url: https://github.com/cloudflare/terraform-provider-cloudflare
+  docs_path: docs
