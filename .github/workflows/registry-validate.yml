@@ -77,7 +77,7 @@ jobs:
           echo "$changed" | sed 's/^/  /'
           echo
 
-          # One run for all files: it builds four at a time, reads each vendor's
+          # One run for all files: it builds eight at a time, reads each vendor's
           # page list once and keeps the pacing vendors need. Every failure is
           # listed as "FAILED registry/name: reason" and fails the job.
           mapfile -t files < <(echo "$changed" | sed "s|^|$PWD/|")

@@ -194,7 +194,17 @@ program
       : listDefinitions(opts.dir).filter(
           (d) => !opts.only || `${d.registry}/${d.name}`.includes(opts.only),
         );
-    const queue = [...definitions];
+    // One folder is mostly one vendor, and pages of one vendor are paced. Taking
+    // the folders in turn keeps all workers from waiting for the same site.
+    const taken = new Map<string, number>();
+    const queue = definitions
+      .map((def) => {
+        const turn = taken.get(def.registry) ?? 0;
+        taken.set(def.registry, turn + 1);
+        return { def, turn };
+      })
+      .sort((a, b) => a.turn - b.turn)
+      .map(({ def }) => def);
     const failures: string[] = [];
     const worker = async () => {
       for (let def = queue.shift(); def; def = queue.shift()) {
@@ -225,7 +235,7 @@ program
         }
       }
     };
-    await Promise.all(Array.from({ length: 4 }, worker));
+    await Promise.all(Array.from({ length: 8 }, worker));
     console.log(
       `Built ${definitions.length - failures.length} of ${definitions.length}`,
     );
