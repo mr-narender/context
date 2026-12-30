@@ -1,0 +1,9 @@
+name: "elastic-stack"
+description: "Elastic Stack guides: Elasticsearch, Kibana, observability, security"
+repository: https://github.com/elastic/docs-content
+
+source:
+  type: git
+  url: https://github.com/elastic/docs-content
+  exclude_paths:
+    - "release-notes/**"

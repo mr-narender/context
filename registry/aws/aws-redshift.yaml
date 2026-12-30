@@ -1,0 +1,7 @@
+name: "aws-redshift"
+description: "AWS Redshift SQL"
+repository: https://docs.aws.amazon.com/redshift/latest/dg
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/redshift/latest/dg/llms.txt

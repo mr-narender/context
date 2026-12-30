@@ -1,0 +1,8 @@
+name: "airflow-aws"
+description: "Airflow provider for AWS"
+repository: https://github.com/apache/airflow
+
+source:
+  type: git
+  url: https://github.com/apache/airflow
+  docs_path: providers/amazon/docs

@@ -1,0 +1,7 @@
+name: "claude-code"
+description: "Claude Code"
+repository: https://code.claude.com/docs
+
+source:
+  type: page-list
+  url: https://code.claude.com/docs/llms.txt

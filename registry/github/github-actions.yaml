@@ -1,0 +1,8 @@
+name: "github-actions"
+description: "GitHub Actions"
+repository: https://github.com/github/docs
+
+source:
+  type: git
+  url: https://github.com/github/docs
+  docs_path: content/actions

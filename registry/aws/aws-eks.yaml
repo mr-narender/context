@@ -1,0 +1,7 @@
+name: "aws-eks"
+description: "AWS EKS managed Kubernetes"
+repository: https://docs.aws.amazon.com/eks/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/eks/latest/userguide/llms.txt

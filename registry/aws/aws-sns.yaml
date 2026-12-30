@@ -1,0 +1,7 @@
+name: "aws-sns"
+description: "AWS SNS notifications"
+repository: https://docs.aws.amazon.com/sns/latest/dg
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/sns/latest/dg/llms.txt

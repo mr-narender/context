@@ -1,0 +1,7 @@
+name: "aws-ecr"
+description: "AWS ECR container registry"
+repository: https://docs.aws.amazon.com/AmazonECR/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/llms.txt

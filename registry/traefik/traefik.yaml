@@ -1,0 +1,8 @@
+name: "traefik"
+description: "Traefik proxy"
+repository: https://github.com/traefik/traefik
+
+source:
+  type: git
+  url: https://github.com/traefik/traefik
+  docs_path: docs/content

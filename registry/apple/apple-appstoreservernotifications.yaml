@@ -1,0 +1,8 @@
+name: "apple-appstoreservernotifications"
+description: "Apple App Store Server Notifications"
+repository: https://developer.apple.com/documentation/appstoreservernotifications
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/appstoreservernotifications
+  suffix: .md

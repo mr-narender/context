@@ -1,0 +1,8 @@
+name: "apple-network"
+description: "Apple Network framework"
+repository: https://developer.apple.com/documentation/network
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/network
+  suffix: .md

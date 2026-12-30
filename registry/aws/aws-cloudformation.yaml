@@ -1,0 +1,7 @@
+name: "aws-cloudformation"
+description: "AWS CloudFormation"
+repository: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/llms.txt

@@ -1,0 +1,7 @@
+name: "aws-athena"
+description: "AWS Athena SQL"
+repository: https://docs.aws.amazon.com/athena/latest/ug
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/athena/latest/ug/llms.txt

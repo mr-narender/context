@@ -13,6 +13,7 @@ that searches or downloads elsewhere.
 - **Upstream:** `.github/workflows/upstream-sync.yml` merges neuledge/context daily.
   Upstream's own release and publish workflows are removed here.
 
-Not in the index because each vendor already serves plain Markdown pages: Apple
-(`developer.apple.com/documentation/<page>.md`), Android and Firebase
-(`developer.android.com/<page>.md.txt`, `firebase.google.com/<page>.md.txt`).
+Not in the index because the vendor offers no Markdown pages: Google Help Center
+(`support.google.com`), App Store Connect Help and the App Review Guidelines. Google
+Sign-In and the Play Developer API have Markdown pages (`developers.google.com/<page>.md.txt`)
+but no list of them that is small enough to read.

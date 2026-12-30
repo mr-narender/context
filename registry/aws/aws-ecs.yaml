@@ -1,0 +1,7 @@
+name: "aws-ecs"
+description: "AWS ECS and Fargate containers"
+repository: https://docs.aws.amazon.com/AmazonECS/latest/developerguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/llms.txt

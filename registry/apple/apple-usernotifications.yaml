@@ -1,0 +1,8 @@
+name: "apple-usernotifications"
+description: "Apple User Notifications"
+repository: https://developer.apple.com/documentation/usernotifications
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/usernotifications
+  suffix: .md

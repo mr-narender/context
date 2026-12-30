@@ -1,0 +1,7 @@
+name: "aws-api-gateway"
+description: "AWS API Gateway"
+repository: https://docs.aws.amazon.com/apigateway/latest/developerguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/apigateway/latest/developerguide/llms.txt

@@ -1,0 +1,7 @@
+name: "aws-eventbridge"
+description: "AWS EventBridge"
+repository: https://docs.aws.amazon.com/eventbridge/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/eventbridge/latest/userguide/llms.txt

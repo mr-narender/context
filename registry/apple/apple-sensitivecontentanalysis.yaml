@@ -1,0 +1,8 @@
+name: "apple-sensitivecontentanalysis"
+description: "Apple Sensitive Content Analysis"
+repository: https://developer.apple.com/documentation/sensitivecontentanalysis
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/sensitivecontentanalysis
+  suffix: .md

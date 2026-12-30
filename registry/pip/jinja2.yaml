@@ -1,0 +1,8 @@
+name: "jinja2"
+description: "Jinja templates"
+repository: https://github.com/pallets/jinja
+
+source:
+  type: git
+  url: https://github.com/pallets/jinja
+  docs_path: docs

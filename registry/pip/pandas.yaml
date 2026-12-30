@@ -1,0 +1,8 @@
+name: "pandas"
+description: "pandas"
+repository: https://github.com/pandas-dev/pandas
+
+source:
+  type: git
+  url: https://github.com/pandas-dev/pandas
+  docs_path: doc/source

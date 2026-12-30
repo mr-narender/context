@@ -1,0 +1,12 @@
+name: "media3"
+description: "AndroidX Media3 and ExoPlayer"
+repository: https://developer.android.com/media/media3
+
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt
+  include_paths:
+    - "reference/androidx/media3/**"
+    - "media/media3"
+    - "media/media3/**"

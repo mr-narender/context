@@ -1,0 +1,8 @@
+name: "apple-watchkit"
+description: "Apple WatchKit"
+repository: https://developer.apple.com/documentation/watchkit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/watchkit
+  suffix: .md

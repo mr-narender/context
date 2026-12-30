@@ -1,0 +1,8 @@
+name: "immich"
+description: "Immich photo server"
+repository: https://github.com/immich-app/immich
+
+source:
+  type: git
+  url: https://github.com/immich-app/immich
+  docs_path: docs/docs

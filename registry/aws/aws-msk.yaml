@@ -1,0 +1,7 @@
+name: "aws-msk"
+description: "AWS Managed Kafka"
+repository: https://docs.aws.amazon.com/msk/latest/developerguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/msk/latest/developerguide/llms.txt

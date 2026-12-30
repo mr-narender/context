@@ -1,0 +1,8 @@
+name: "dbt"
+description: "dbt"
+repository: https://github.com/dbt-labs/docs.getdbt.com
+
+source:
+  type: git
+  url: https://github.com/dbt-labs/docs.getdbt.com
+  docs_path: website/docs

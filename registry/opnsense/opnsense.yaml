@@ -1,0 +1,8 @@
+name: "opnsense"
+description: "OPNsense firewall"
+repository: https://github.com/opnsense/docs
+
+source:
+  type: git
+  url: https://github.com/opnsense/docs
+  docs_path: source

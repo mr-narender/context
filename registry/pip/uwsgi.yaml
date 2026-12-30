@@ -1,0 +1,7 @@
+name: "uwsgi"
+description: "uWSGI"
+repository: https://github.com/unbit/uwsgi-docs
+
+source:
+  type: git
+  url: https://github.com/unbit/uwsgi-docs

@@ -1,0 +1,7 @@
+name: "codex"
+description: "OpenAI Codex: CLI, IDE, cloud, configuration"
+repository: https://github.com/openai/codex
+
+source:
+  type: page-list
+  url: https://learn.chatgpt.com/docs/llms.txt

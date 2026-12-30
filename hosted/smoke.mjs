@@ -28,6 +28,13 @@ const questions = {
   "argo-cd": "sync waves", helm: "include function", opentofu: "state locking", openbao: "kubernetes auth",
   "cloudnative-pg": "scheduled backups", sqlalchemy: "asyncio session", alembic: "autogenerate",
   pytest: "fixtures", celery: "retry", forgejo: "runner labels", fastapi: "dependencies", kubernetes: "pod disruption budget",
+  "aws-lambda": "timeout configuration", "aws-iam": "assume role policy", pagerduty: "create escalation policy",
+  "elastic-stack": "index lifecycle management", "elasticsearch-reference": "ES|QL stats", airflow: "dynamic task mapping",
+  cloudflare: "tunnel ingress rules", "terraform-cloudflare": "dns record", sentry: "source maps",
+  "apple-storekit": "Transaction.currentEntitlements", "apple-appstoreconnectapi": "beta groups",
+  "android-play-billing": "acknowledge purchase", "jetpack-compose": "remember state", firebase: "cloud messaging token",
+  "stripe-docs": "webhook signature", "claude-code": "hooks PreToolUse", "openai-api": "structured outputs",
+  opnsense: "firewall aliases", asyncpg: "connection pool", "google-gmail": "send message",
 };
 let bad = 0;
 for (const [name, topic] of Object.entries(questions)) {

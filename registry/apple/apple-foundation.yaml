@@ -1,0 +1,8 @@
+name: "apple-foundation"
+description: "Apple Foundation"
+repository: https://developer.apple.com/documentation/foundation
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/foundation
+  suffix: .md

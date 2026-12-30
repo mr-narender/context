@@ -1,0 +1,8 @@
+name: "apple-bundleresources"
+description: "Apple Bundle resources, Info.plist and entitlements"
+repository: https://developer.apple.com/documentation/bundleresources
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/bundleresources
+  suffix: .md

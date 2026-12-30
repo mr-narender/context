@@ -1,0 +1,8 @@
+name: "apple-networkextension"
+description: "Apple Network Extension"
+repository: https://developer.apple.com/documentation/networkextension
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/networkextension
+  suffix: .md

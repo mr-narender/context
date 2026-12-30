@@ -1,0 +1,8 @@
+name: "ansible"
+description: "Ansible"
+repository: https://github.com/ansible/ansible-documentation
+
+source:
+  type: git
+  url: https://github.com/ansible/ansible-documentation
+  docs_path: docs/docsite/rst

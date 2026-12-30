@@ -1,0 +1,8 @@
+name: "coredns"
+description: "CoreDNS plugins"
+repository: https://github.com/coredns/coredns
+
+source:
+  type: git
+  url: https://github.com/coredns/coredns
+  docs_path: plugin

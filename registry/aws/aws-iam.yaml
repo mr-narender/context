@@ -1,0 +1,7 @@
+name: "aws-iam"
+description: "AWS IAM users, roles and policies"
+repository: https://docs.aws.amazon.com/IAM/latest/UserGuide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/IAM/latest/UserGuide/llms.txt

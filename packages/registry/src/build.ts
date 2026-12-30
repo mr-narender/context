@@ -32,6 +32,7 @@ import {
 } from "./fingerprint.js";
 import { excludeFiles } from "./glob.js";
 import { downloadHtmlIndex } from "./html-index.js";
+import { downloadPageList } from "./page-list.js";
 import { resolveBuildSource } from "./source.js";
 import {
   downloadAndExtractZip,
@@ -149,6 +150,8 @@ export async function buildFromDefinition(
       force: options.force,
       diagnostics,
     });
+  } else if (source.type === "page-list") {
+    throw new Error("Page lists have no versions");
   } else {
     const zipBuffer =
       options.zipBuffer ?? (await downloadZipBuffer(source.url));
@@ -205,16 +208,19 @@ export async function buildUnversioned(
     `${definition.registry}-${safeName}@${version}.db`,
   );
 
-  if (source.type === "zip") {
-    const files = await downloadAndExtractZip(source.url, {
-      docsPath: source.docs_path,
-      excludePaths: source.exclude_paths,
-      diagnostics,
-    });
+  if (source.type === "zip" || source.type === "page-list") {
+    const files =
+      source.type === "page-list"
+        ? await downloadPageList(source, diagnostics)
+        : await downloadAndExtractZip(source.url, {
+            docsPath: source.docs_path,
+            excludePaths: source.exclude_paths,
+            diagnostics,
+          });
 
     if (files.length === 0) {
       throw new IngestionError(
-        `No documentation files found in ZIP from ${source.url}`,
+        `No documentation files found in ${source.type} source from ${source.url}`,
         diagnostics,
       );
     }

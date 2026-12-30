@@ -1,0 +1,7 @@
+name: "openrouter"
+description: "OpenRouter"
+repository: https://openrouter.ai/docs
+
+source:
+  type: page-list
+  url: https://openrouter.ai/docs/llms.txt

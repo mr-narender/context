@@ -1,0 +1,8 @@
+name: "elasticsearch-reference"
+description: "Elasticsearch reference: ES|QL, mappings, settings"
+repository: https://github.com/elastic/elasticsearch
+
+source:
+  type: git
+  url: https://github.com/elastic/elasticsearch
+  docs_path: docs/reference

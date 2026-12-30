@@ -1,0 +1,8 @@
+name: "apple-appstoreserverapi"
+description: "Apple App Store Server API"
+repository: https://developer.apple.com/documentation/appstoreserverapi
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/appstoreserverapi
+  suffix: .md

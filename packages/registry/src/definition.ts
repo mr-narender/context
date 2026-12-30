@@ -49,9 +49,21 @@ const ZipSourceSchema = z.object({
   lang: z.string().default("en"),
 });
 
+/** Pages a vendor publishes as Markdown and lists in llms.txt, a sitemap or an Apple framework index. */
+const PageListSourceSchema = z.object({
+  type: z.literal("page-list"),
+  url: z.url({ protocol: /^https$/ }),
+  include_paths: z.array(z.string()).optional(), // globs on the URL path, no leading slash
+  exclude_paths: z.array(z.string()).optional(),
+  suffix: z.string().optional(), // turns a listed web page into its Markdown twin, e.g. ".md"
+  concurrency: z.int().min(1).max(10).default(6),
+  max_pages: z.int().min(1).max(10_000).default(2500),
+});
+
 const UnversionedSourceSchema = z.discriminatedUnion("type", [
   GitSourceSchema,
   ZipSourceSchema,
+  PageListSourceSchema,
 ]);
 
 const HtmlIndexSourceSchema = z.object({
@@ -119,8 +131,9 @@ const DefinitionFileSchema = z
 
 export type GitSource = z.infer<typeof GitSourceSchema>;
 export type ZipSource = z.infer<typeof ZipSourceSchema>;
+export type PageListSource = z.infer<typeof PageListSourceSchema>;
 export type HtmlIndexSource = z.infer<typeof HtmlIndexSourceSchema>;
-export type Source = GitSource | ZipSource | HtmlIndexSource;
+export type Source = GitSource | ZipSource | HtmlIndexSource | PageListSource;
 export type GitVersionEntry = z.infer<typeof GitVersionEntrySchema>;
 export type ZipVersionEntry = z.infer<typeof ZipVersionEntrySchema>;
 export type HtmlIndexVersionEntry = z.infer<typeof HtmlIndexVersionEntrySchema>;
@@ -155,7 +168,7 @@ export interface VersionedDefinition extends BaseDefinition {
 }
 
 export interface UnversionedDefinition extends BaseDefinition {
-  source: GitSource | ZipSource;
+  source: GitSource | ZipSource | PageListSource;
   versions?: undefined;
 }
 

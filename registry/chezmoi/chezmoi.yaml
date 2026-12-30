@@ -1,0 +1,8 @@
+name: "chezmoi"
+description: "chezmoi dotfiles manager"
+repository: https://github.com/twpayne/chezmoi
+
+source:
+  type: git
+  url: https://github.com/twpayne/chezmoi
+  docs_path: assets/chezmoi.io/docs

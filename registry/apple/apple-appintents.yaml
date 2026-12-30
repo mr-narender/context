@@ -1,0 +1,8 @@
+name: "apple-appintents"
+description: "Apple App Intents"
+repository: https://developer.apple.com/documentation/appintents
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/appintents
+  suffix: .md

@@ -1,0 +1,7 @@
+name: "aws-cdk"
+description: "AWS CDK v2"
+repository: https://docs.aws.amazon.com/cdk/v2/guide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/cdk/v2/guide/llms.txt

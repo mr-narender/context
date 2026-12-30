@@ -1,0 +1,8 @@
+name: "airflow-kubernetes"
+description: "Airflow provider for Kubernetes"
+repository: https://github.com/apache/airflow
+
+source:
+  type: git
+  url: https://github.com/apache/airflow
+  docs_path: providers/cncf/kubernetes/docs

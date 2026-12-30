@@ -1,0 +1,7 @@
+name: "aws-systems-manager"
+description: "AWS Systems Manager and Parameter Store"
+repository: https://docs.aws.amazon.com/systems-manager/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/systems-manager/latest/userguide/llms.txt

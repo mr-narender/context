@@ -1,0 +1,7 @@
+name: "google-gmail"
+description: "Gmail API"
+repository: https://developers.google.com/workspace/gmail
+
+source:
+  type: page-list
+  url: https://developers.google.com/workspace/gmail/llms.txt

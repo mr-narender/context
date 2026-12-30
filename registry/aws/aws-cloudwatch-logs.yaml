@@ -1,0 +1,7 @@
+name: "aws-cloudwatch-logs"
+description: "AWS CloudWatch Logs"
+repository: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/llms.txt

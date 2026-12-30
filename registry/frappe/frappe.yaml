@@ -1,0 +1,7 @@
+name: "frappe"
+description: "Frappe Framework"
+repository: https://github.com/frappe/frappe_docs
+
+source:
+  type: git
+  url: https://github.com/frappe/frappe_docs

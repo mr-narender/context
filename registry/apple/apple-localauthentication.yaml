@@ -1,0 +1,8 @@
+name: "apple-localauthentication"
+description: "Apple Local Authentication"
+repository: https://developer.apple.com/documentation/localauthentication
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/localauthentication
+  suffix: .md

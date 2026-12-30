@@ -1,0 +1,8 @@
+name: "redis"
+description: "Redis commands, operations and clients"
+repository: https://github.com/redis/docs
+
+source:
+  type: git
+  url: https://github.com/redis/docs
+  docs_path: content

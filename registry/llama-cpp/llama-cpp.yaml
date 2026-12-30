@@ -1,0 +1,7 @@
+name: "llama-cpp"
+description: "llama.cpp"
+repository: https://github.com/ggml-org/llama.cpp
+
+source:
+  type: git
+  url: https://github.com/ggml-org/llama.cpp

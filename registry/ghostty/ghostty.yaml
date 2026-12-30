@@ -1,0 +1,8 @@
+name: "ghostty"
+description: "Ghostty terminal"
+repository: https://github.com/ghostty-org/website
+
+source:
+  type: git
+  url: https://github.com/ghostty-org/website
+  docs_path: docs

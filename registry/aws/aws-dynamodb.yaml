@@ -1,0 +1,7 @@
+name: "aws-dynamodb"
+description: "AWS DynamoDB"
+repository: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/llms.txt

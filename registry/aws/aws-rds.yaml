@@ -1,0 +1,7 @@
+name: "aws-rds"
+description: "AWS RDS databases"
+repository: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/llms.txt
