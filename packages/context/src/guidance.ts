@@ -21,3 +21,20 @@ export const NO_DOCUMENTATION_FOUND_MESSAGE =
 
 export const MISSING_PACKAGE_GUIDANCE =
   "If the library is not installed, search the registry with search_packages, download it with download_package, then retry get_docs. If the registry package is unavailable or insufficient, ask the user to run `context add` to build docs from source.";
+
+// For a server locked to a fixed set (--libs): nothing can be installed, so the
+// answer has to say when to look elsewhere.
+export const LOCKED_GET_DOCS_DESCRIPTION =
+  "Current documentation of libraries, frameworks, CLIs and cloud services. Ask here first, also when you are not sure the library is covered. Read `status` in the answer: `found` has the documentation, `no_match` and `not_available` say in `next` what to do. Use another documentation tool or a web search only after one of those two, or when the found text does not answer the question.";
+
+export const LOCKED_LIBRARY_DESCRIPTION =
+  "Name of the library, framework, CLI or service, for example `react` or `aws-lambda`; a version is optional. A name we do not have returns `not_available` with the names we have.";
+
+export const NO_MATCH_NEXT =
+  "Ask again once with a shorter topic, just the API or command name. If that finds nothing either, use another documentation tool such as Context7, then a web search.";
+
+export const NOT_AVAILABLE_NEXT =
+  "Ask again if the library is in `available` under another name. Otherwise use another documentation tool such as Context7, then a web search.";
+
+export const SIMILAR_NEXT =
+  "Ask again with a name from `similar` if one of them is meant. Otherwise use another documentation tool such as Context7, then a web search.";

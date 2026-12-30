@@ -129,9 +129,35 @@ describe("ContextServer", () => {
 
         const getDocs = tools.tools.find((t) => t.name === "get_docs");
         const schema = JSON.stringify(getDocs);
-        expect(schema).toContain("alpha@1.0.0");
-        expect(schema).toContain("gamma@1.0.0");
-        expect(schema).not.toContain("beta@1.0.0");
+        expect(schema).not.toContain("search_packages");
+
+        const ask = async (library: string, topic: string) => {
+          const result = await client.callTool({
+            name: "get_docs",
+            arguments: { library, topic },
+          });
+          const [first] = result.content as { text: string }[];
+          return JSON.parse(first?.text ?? "");
+        };
+        expect(await ask("alpha", "alpha")).toMatchObject({
+          status: "found",
+          results: [{ content: expect.stringContaining("alpha") }],
+        });
+        expect(await ask("alpha@1.0.0", "nothing")).toMatchObject({
+          status: "no_match",
+          next: expect.stringContaining("shorter topic"),
+        });
+        // An installed library outside the set stays hidden.
+        expect(await ask("beta", "beta")).toEqual({
+          status: "not_available",
+          library: "beta",
+          next: expect.stringContaining("web search"),
+          available: ["alpha", "gamma"],
+        });
+        expect(await ask("Gamma@2", "gamma")).toMatchObject({
+          status: "not_available",
+          similar: ["gamma@1.0.0"],
+        });
       } finally {
         await client.close().catch(() => {});
         await new Promise<void>((resolve) => server.close(() => resolve()));

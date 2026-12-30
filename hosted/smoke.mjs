@@ -20,7 +20,13 @@ await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clien
 await rpc("notifications/initialized", {});
 const { tools } = await rpc("tools/list", {}, 2);
 if (tools.map((t) => t.name).join() !== "get_docs") throw new Error(`unexpected tools: ${tools.map((t) => t.name)}`);
-const libraries = tools[0].inputSchema.properties.library.enum;
+const ask = async (library, topic) => {
+  const out = await rpc("tools/call", { name: "get_docs", arguments: { library, topic } }, 3);
+  return JSON.parse(out.content[0].text);
+};
+const unknown = await ask("no-such-library", "x");
+if (unknown.status !== "not_available") throw new Error(`unknown library -> ${unknown.status}`);
+const libraries = unknown.available;
 console.log(`${libraries.length} libraries, tool list ${JSON.stringify(tools).length} characters`);
 
 const questions = {
@@ -38,15 +44,13 @@ const questions = {
 };
 let bad = 0;
 for (const [name, topic] of Object.entries(questions)) {
-  const library = libraries.find((l) => l.replace(/@[^@]*$/, "") === name);
-  if (!library) {
+  if (!libraries.includes(name)) {
     // build-all --allow-failures already limits how many may be missing.
     console.log(`MISSING ${name}: its docs could not be built`);
     continue;
   }
-  const out = await rpc("tools/call", { name: "get_docs", arguments: { library, topic } }, 3);
-  const hit = JSON.parse(out.content[0].text).results?.[0]?.title;
-  if (!hit) bad++;
-  console.log(`${hit ? "ok  " : "FAIL"} ${library}: ${topic} -> ${hit}`);
+  const { status, version, results } = await ask(name, topic);
+  if (status !== "found") bad++;
+  console.log(`${status === "found" ? "ok  " : "FAIL"} ${name}@${version}: ${topic} -> ${results?.[0]?.title ?? status}`);
 }
 process.exit(bad ? 1 : 0);
