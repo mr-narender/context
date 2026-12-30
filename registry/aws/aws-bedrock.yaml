@@ -1,7 +1,0 @@
-name: "aws-bedrock"
-description: "AWS Bedrock models"
-repository: https://docs.aws.amazon.com/bedrock/latest/userguide
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/bedrock/latest/userguide/llms.txt

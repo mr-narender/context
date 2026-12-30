@@ -7,3 +7,4 @@ source:
   url: https://github.com/elastic/docs-content
   exclude_paths:
     - "release-notes/**"
+    - "solutions/**"

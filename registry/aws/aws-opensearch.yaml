@@ -1,7 +1,0 @@
-name: "aws-opensearch"
-description: "AWS OpenSearch Service"
-repository: https://docs.aws.amazon.com/opensearch-service/latest/developerguide
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/llms.txt

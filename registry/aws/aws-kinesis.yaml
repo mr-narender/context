@@ -1,7 +1,0 @@
-name: "aws-kinesis"
-description: "AWS Kinesis Data Streams"
-repository: https://docs.aws.amazon.com/streams/latest/dev
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/streams/latest/dev/llms.txt

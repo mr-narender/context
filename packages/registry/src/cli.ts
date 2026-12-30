@@ -6,7 +6,7 @@
  */
 
 import { mkdirSync, mkdtempSync, renameSync, rmSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, join, relative, resolve, sep } from "node:path";
 import {
   type IngestionDiagnostic,
   IngestionError,
@@ -23,6 +23,8 @@ import {
   isExplicitVersionEntry,
   isVersioned,
   listDefinitions,
+  loadDefinition,
+  type PackageDefinition,
 } from "./definition.js";
 import { formatBuilt } from "./format.js";
 import {
@@ -180,12 +182,18 @@ program
   .option("--dir <path>", "Registry directory", DEFAULT_REGISTRY_DIR)
   .option("--output <path>", "Output directory", "./dist-packages")
   .option("--only <text>", "Only definitions whose registry/name contains this")
+  .option("--files <paths...>", "Only these definition files (absolute)")
   .option("--allow-failures <count>", "Failed definitions to tolerate", "0")
   .action(async (opts) => {
     mkdirSync(opts.output, { recursive: true });
-    const definitions = listDefinitions(opts.dir).filter(
-      (d) => !opts.only || `${d.registry}/${d.name}`.includes(opts.only),
-    );
+    const definitions: PackageDefinition[] = opts.files
+      ? opts.files.map((file: string) => {
+          const [manager = ""] = relative(opts.dir, file).split(sep);
+          return loadDefinition(file, join(opts.dir, manager));
+        })
+      : listDefinitions(opts.dir).filter(
+          (d) => !opts.only || `${d.registry}/${d.name}`.includes(opts.only),
+        );
     const queue = [...definitions];
     const failures: string[] = [];
     const worker = async () => {

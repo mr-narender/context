@@ -1,8 +1,0 @@
-name: "spark"
-description: "Apache Spark"
-repository: https://github.com/apache/spark
-
-source:
-  type: git
-  url: https://github.com/apache/spark
-  docs_path: docs

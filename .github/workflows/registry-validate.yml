@@ -77,35 +77,8 @@ jobs:
           echo "$changed" | sed 's/^/  /'
           echo
 
-          failed=""
-          built=0
-
-          while IFS= read -r file; do
-            [ -n "$file" ] || continue
-
-            # The CLI selects by the definition's `name` field, which need not
-            # match the filename (registry/hex/phoenix.yaml is "phoenix").
-            name=$(sed -n 's/^name:[[:space:]]*//p' "$file" | head -1 | tr -d '"'"'"'' | tr -d '\r')
-            if [ -z "$name" ]; then
-              echo "::error file=$file::no top-level 'name:' field found"
-              failed="${failed} ${file}"
-              continue
-            fi
-
-            echo "::group::Building ${name} (${file})"
-            if pnpm --filter @neuledge/registry test-registry test "$name"; then
-              built=$((built + 1))
-              echo "::endgroup::"
-            else
-              echo "::endgroup::"
-              echo "::error file=$file::definition '${name}' failed to build"
-              failed="${failed} ${name}"
-            fi
-          done <<< "$changed"
-
-          echo
-          if [ -n "$failed" ]; then
-            echo "Failed to build:${failed}"
-            exit 1
-          fi
-          echo "Built ${built} definition(s) successfully."
+          # One run for all files: it builds four at a time, reads each vendor's
+          # page list once and keeps the pacing vendors need. Every failure is
+          # listed as "FAILED registry/name: reason" and fails the job.
+          mapfile -t files < <(echo "$changed" | sed "s|^|$PWD/|")
+          pnpm --filter @neuledge/registry registry build-all --output "$RUNNER_TEMP/packages" --files "${files[@]}"

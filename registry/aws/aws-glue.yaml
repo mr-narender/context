@@ -1,7 +1,0 @@
-name: "aws-glue"
-description: "AWS Glue ETL"
-repository: https://docs.aws.amazon.com/glue/latest/dg
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/glue/latest/dg/llms.txt

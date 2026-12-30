@@ -1,8 +1,0 @@
-name: "rabbitmq"
-description: "RabbitMQ"
-repository: https://github.com/rabbitmq/rabbitmq-website
-
-source:
-  type: git
-  url: https://github.com/rabbitmq/rabbitmq-website
-  docs_path: docs

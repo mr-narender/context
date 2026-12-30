@@ -22,5 +22,4 @@ source:
   exclude_paths:
     - "develop/xr/**"
     - "google/play/billing/**"
-    - "media/media3/**"
   max_pages: 4000

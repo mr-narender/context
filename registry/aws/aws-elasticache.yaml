@@ -1,7 +1,0 @@
-name: "aws-elasticache"
-description: "AWS ElastiCache"
-repository: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/llms.txt

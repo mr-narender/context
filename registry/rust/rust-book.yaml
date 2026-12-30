@@ -1,8 +1,0 @@
-name: "rust-book"
-description: "The Rust Programming Language book"
-repository: https://github.com/rust-lang/book
-
-source:
-  type: git
-  url: https://github.com/rust-lang/book
-  docs_path: src

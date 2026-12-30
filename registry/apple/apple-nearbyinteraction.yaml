@@ -1,8 +1,0 @@
-name: "apple-nearbyinteraction"
-description: "Apple Nearby Interaction"
-repository: https://developer.apple.com/documentation/nearbyinteraction
-
-source:
-  type: page-list
-  url: https://developer.apple.com/tutorials/data/index/nearbyinteraction
-  suffix: .md

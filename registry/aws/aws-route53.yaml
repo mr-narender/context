@@ -1,7 +1,0 @@
-name: "aws-route53"
-description: "AWS Route 53 DNS"
-repository: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/llms.txt

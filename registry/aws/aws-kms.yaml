@@ -1,7 +1,0 @@
-name: "aws-kms"
-description: "AWS KMS encryption keys"
-repository: https://docs.aws.amazon.com/kms/latest/developerguide
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/kms/latest/developerguide/llms.txt

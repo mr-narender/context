@@ -1,7 +1,0 @@
-name: "aws-auto-scaling"
-description: "AWS EC2 Auto Scaling"
-repository: https://docs.aws.amazon.com/autoscaling/ec2/userguide
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/llms.txt

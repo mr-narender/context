@@ -1,8 +1,0 @@
-name: "apple-applemusicapi"
-description: "Apple Apple Music API"
-repository: https://developer.apple.com/documentation/applemusicapi
-
-source:
-  type: page-list
-  url: https://developer.apple.com/tutorials/data/index/applemusicapi
-  suffix: .md

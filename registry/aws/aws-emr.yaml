@@ -1,7 +1,0 @@
-name: "aws-emr"
-description: "AWS EMR clusters"
-repository: https://docs.aws.amazon.com/emr/latest/ManagementGuide
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/emr/latest/ManagementGuide/llms.txt

@@ -1,7 +1,0 @@
-name: "aws-aurora"
-description: "AWS Aurora databases"
-repository: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide
-
-source:
-  type: page-list
-  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/llms.txt

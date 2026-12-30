@@ -1,8 +1,0 @@
-name: "kafka"
-description: "Apache Kafka"
-repository: https://github.com/apache/kafka
-
-source:
-  type: git
-  url: https://github.com/apache/kafka
-  docs_path: docs
