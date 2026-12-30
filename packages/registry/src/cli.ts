@@ -176,6 +176,28 @@ program
     }
   });
 
+/** Build the newest version; it may have no Git tag yet, so fall back to older ones. */
+async function buildNewest(
+  def: PackageDefinition,
+  output: string,
+): Promise<void> {
+  let lastError: unknown = new Error("no version found");
+  for (const { version } of await discoverVersions(def, { latest: 3 })) {
+    try {
+      const result = isVersioned(def)
+        ? await buildFromDefinition(def, version, output)
+        : await buildUnversioned(def, output);
+      console.log(
+        `Built ${def.registry}/${def.name}@${version} (${formatBuilt(result)})`,
+      );
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
 program
   .command("build-all")
   .description("Build the newest version of every definition into one folder")
@@ -205,37 +227,29 @@ program
       })
       .sort((a, b) => a.turn - b.turn)
       .map(({ def }) => def);
-    const failures: string[] = [];
-    const worker = async () => {
-      for (let def = queue.shift(); def; def = queue.shift()) {
-        const id = `${def.registry}/${def.name}`;
-        try {
-          // The newest release may have no Git tag yet, so fall back to older ones.
-          const versions = await discoverVersions(def, { latest: 3 });
-          let lastError: unknown = new Error("no version found");
-          let built = false;
-          for (const { version } of versions) {
-            try {
-              const result = isVersioned(def)
-                ? await buildFromDefinition(def, version, opts.output)
-                : await buildUnversioned(def, opts.output);
-              console.log(`Built ${id}@${version} (${formatBuilt(result)})`);
-              built = true;
-              break;
-            } catch (error) {
-              lastError = error;
-            }
+    const buildAll = async (pending: PackageDefinition[]) => {
+      const failed: PackageDefinition[] = [];
+      const worker = async () => {
+        for (let def = pending.shift(); def; def = pending.shift()) {
+          try {
+            await buildNewest(def, opts.output);
+          } catch (error) {
+            failed.push(def);
+            console.error(
+              `FAILED ${def.registry}/${def.name}: ${error instanceof Error ? error.message : error}`,
+            );
           }
-          if (!built) throw lastError;
-        } catch (error) {
-          failures.push(id);
-          console.error(
-            `FAILED ${id}: ${error instanceof Error ? error.message : error}`,
-          );
         }
-      }
+      };
+      await Promise.all(Array.from({ length: 8 }, worker));
+      return failed;
     };
-    await Promise.all(Array.from({ length: 8 }, worker));
+    let failures = await buildAll(queue);
+    if (failures.length > 0) {
+      // A site that was down at the start is often back once the rest is built.
+      console.log(`Trying ${failures.length} failed definitions again`);
+      failures = await buildAll(failures);
+    }
     console.log(
       `Built ${definitions.length - failures.length} of ${definitions.length}`,
     );

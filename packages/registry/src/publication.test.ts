@@ -555,6 +555,28 @@ globalThis.fetch = (url, init) => String(url).startsWith("https://registry.npmjs
     expect((await cli("build-all", "--allow-failures", "1")).status).toBe(0);
   }, 60_000);
 
+  it("build-all tries a definition again when its site was down at first", async () => {
+    writeFileSync(
+      join(root, "definitions", "custom", "docs.yaml"),
+      `name: docs\nsource:\n  type: zip\n  url: ${url}/source/1.0.zip\n  docs_path: docs\n`,
+    );
+    preload = join(root, "flaky.mjs");
+    writeFileSync(
+      preload,
+      `const original = globalThis.fetch;
+let down = true;
+globalThis.fetch = (url, init) => {
+  if (!down) return original(url, init);
+  down = false;
+  return Promise.reject(new TypeError("fetch failed"));
+};\n`,
+    );
+    const result = await cli("build-all");
+    expect(result.output).toContain("FAILED custom/docs: fetch failed");
+    expect(result.output).toContain("Built 1 of 1");
+    expect(result.status).toBe(0);
+  }, 60_000);
+
   it("reports unreachable source repositories as failures", async () => {
     defineGit();
     expect((await cli("publish", "docs")).status).toBe(0);
