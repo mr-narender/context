@@ -4,6 +4,10 @@ One container that holds the newest documentation of every library in `registry/
 and answers MCP requests on `/mcp`. Questions stay on the server: it has no tool
 that searches or downloads elsewhere.
 
+Every answer has a `status`, so an agent knows when to look elsewhere: `found`,
+`no_match` (we have the library, not the topic) or `not_available` (we do not have the
+library; it lists close names in `similar`, or all names in `available`). The last two say in `next` what to do.
+
 - **Use it from another machine:** [CONNECT.md](CONNECT.md)
 - **Add a library:** add one YAML file under `registry/` (see `registry/README.md`), then
   `pnpm --filter @neuledge/registry registry build-all --only <name>` to try it.
