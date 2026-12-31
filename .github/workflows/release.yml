@@ -1,0 +1,49 @@
+name: Release
+
+# A push to main that changes the docs server makes a release named by date, release-DD.MM.YYYY
+# (a second one that day ends in -2). A webhook then tells the hosted server to build it.
+# README and test changes make no release.
+on:
+  push:
+    branches: [main]
+  # upstream-sync.yml starts it too: its own push starts no workflow.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Release if the server changed
+        run: |
+          set -eu
+          last=$(gh release list --limit 1 --json tagName --jq '.[0].tagName // ""')
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- \
+            registry packages scripts hosted/Dockerfile hosted/serve.sh \
+            package.json pnpm-lock.yaml pnpm-workspace.yaml pnpm.config.json turbo.json \
+            ':!*.md' ':!*.test.ts'; then
+            echo "Nothing in the server changed since $last."
+            exit 0
+          fi
+          day="release-$(TZ=America/Toronto date +%d.%m.%Y)"
+          tag=$day n=1
+          while git rev-parse -q --verify "refs/tags/$tag" >/dev/null; do
+            n=$((n + 1))
+            tag="$day-$n"
+          done
+          gh release create "$tag" --target "$(git rev-parse HEAD)" --title "$tag" --latest \
+            --notes "$(git log --first-parent --format='- %s' ${last:+"$last.."}HEAD | head -30)"
