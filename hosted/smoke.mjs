@@ -40,6 +40,11 @@ const questions = {
   "apple-storekit": "Transaction.currentEntitlements", "apple-appstoreconnectapi": "beta groups",
   "android-play-billing": "acknowledge purchase", "jetpack-compose": "remember state", firebase: "cloud messaging token",
   "stripe-docs": "webhook signature", "claude-code": "hooks PreToolUse", "openai-api": "structured outputs",
+  postgresql: "create index concurrently", pgbouncer: "pool_mode transaction", nginx: "reverse proxy headers",
+  tailscale: "subnet router", "cloudflare-api": "create dns record", dex: "ldap connector", "sealed-secrets": "kubeseal scope",
+  alloy: "loki.write endpoint", restic: "forget prune policy", "pydantic-settings": "env nested delimiter",
+  cryptography: "fernet", aiohttp: "client session timeout", websockets: "reconnect", retrofit: "converter factory",
+  robolectric: "config sdk", "model-context-protocol": "streamable http transport", "gemini-cli": "mcp servers settings",
   opnsense: "firewall aliases", asyncpg: "connection pool", "google-gmail": "send message",
 };
 let bad = 0;

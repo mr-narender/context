@@ -1,0 +1,10 @@
+name: "gemini-cli"
+description: "Gemini CLI"
+repository: https://github.com/google-gemini/gemini-cli
+
+source:
+  type: git
+  url: https://github.com/google-gemini/gemini-cli
+  docs_path: docs
+  exclude_paths:
+    - "changelogs/**"

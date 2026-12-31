@@ -1,0 +1,8 @@
+name: "restic"
+description: "restic backup program"
+repository: https://github.com/restic/restic
+
+source:
+  type: git
+  url: https://github.com/restic/restic
+  docs_path: doc

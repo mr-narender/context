@@ -1,0 +1,14 @@
+name: "model-context-protocol"
+description: "Model Context Protocol (MCP): specification and guides"
+repository: https://github.com/modelcontextprotocol/modelcontextprotocol
+
+source:
+  type: git
+  url: https://github.com/modelcontextprotocol/modelcontextprotocol
+  docs_path: docs
+  exclude_paths:
+    - "**/draft/**"
+    - "**/2024-*/**"
+    - "**/2025-*/**"
+    - "seps/**"
+    - "community/**"
