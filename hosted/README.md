@@ -12,6 +12,9 @@ library; it lists close names in `similar`, or all names in `available`). The la
 - **Add a library:** add one YAML file under `registry/` (see `registry/README.md`), then
   `pnpm --filter @neuledge/registry registry build-all --only <name>` to try it.
 - **Build:** `docker build -f hosted/Dockerfile --build-arg DOCS_DATE=$(date +%F) -t docs-context .`
+- **Build faster:** add `--build-arg PREVIOUS=<earlier image>`. A library is downloaded again only when it has a new
+  version, its definition or the code that reads it changed, or its docs are 7 days old and its source changed (websites:
+  always after 7 days). A library whose source is down keeps the docs of the earlier image (`KEPT` in the build log).
 - **Check:** `docker run --rm -p 8080:8080 docs-context`, then
   `node hosted/smoke.mjs http://localhost:8080/mcp`
 - **Upstream:** `.github/workflows/upstream-sync.yml` merges neuledge/context daily.
