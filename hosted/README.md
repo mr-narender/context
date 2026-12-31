@@ -17,6 +17,8 @@ library; it lists close names in `similar`, or all names in `available`). The la
   always after 7 days). A library whose source is down keeps the docs of the earlier image (`KEPT` in the build log).
 - **Check:** `docker run --rm -p 8080:8080 docs-context`, then
   `node hosted/smoke.mjs http://localhost:8080/mcp`
+- **Release:** `.github/workflows/release.yml` makes a release named by date (`release-DD.MM.YYYY`)
+  when a push to main changes the server or a library. A webhook then starts the build of the hosted server.
 - **Upstream:** `.github/workflows/upstream-sync.yml` merges neuledge/context daily.
   Upstream's own release and publish workflows are removed here.
 
