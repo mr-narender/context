@@ -19,6 +19,7 @@ import {
   buildUnversioned,
   MissingSourceRefError,
 } from "./build.js";
+import { keepPackage, reusePackage } from "./cache.js";
 import {
   isExplicitVersionEntry,
   isVersioned,
@@ -180,10 +181,15 @@ program
 async function buildNewest(
   def: PackageDefinition,
   output: string,
+  previous?: string,
 ): Promise<void> {
   let lastError: unknown = new Error("no version found");
   for (const { version } of await discoverVersions(def, { latest: 3 })) {
     try {
+      if (previous && (await reusePackage(def, version, previous, output))) {
+        console.log(`Unchanged ${def.registry}/${def.name}@${version}`);
+        return;
+      }
       const result = isVersioned(def)
         ? await buildFromDefinition(def, version, output)
         : await buildUnversioned(def, output);
@@ -206,6 +212,10 @@ program
   .option("--only <text>", "Only definitions whose registry/name contains this")
   .option("--files <paths...>", "Only these definition files (absolute)")
   .option("--allow-failures <count>", "Failed definitions to tolerate", "0")
+  .option(
+    "--previous <path>",
+    "Packages of an earlier build: unchanged ones are used again, and one is kept when its source is down",
+  )
   .action(async (opts) => {
     mkdirSync(opts.output, { recursive: true });
     const definitions: PackageDefinition[] = opts.files
@@ -232,7 +242,7 @@ program
       const worker = async () => {
         for (let def = pending.shift(); def; def = pending.shift()) {
           try {
-            await buildNewest(def, opts.output);
+            await buildNewest(def, opts.output, opts.previous);
           } catch (error) {
             failed.push(def);
             console.error(
@@ -249,6 +259,11 @@ program
       // A site that was down at the start is often back once the rest is built.
       console.log(`Trying ${failures.length} failed definitions again`);
       failures = await buildAll(failures);
+    }
+    // A kept package still counts as failed: many at once mean something is wrong here.
+    for (const def of opts.previous ? failures : []) {
+      const file = keepPackage(def, opts.previous, opts.output);
+      if (file) console.log(`KEPT the docs of the earlier build: ${file}`);
     }
     console.log(
       `Built ${definitions.length - failures.length} of ${definitions.length}`,
