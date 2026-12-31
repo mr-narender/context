@@ -1,0 +1,8 @@
+name: "cryptography"
+description: "Python cryptography library (pyca)"
+repository: https://github.com/pyca/cryptography
+
+source:
+  type: git
+  url: https://github.com/pyca/cryptography
+  docs_path: docs

@@ -1,0 +1,7 @@
+name: "tailscale"
+description: "Tailscale VPN"
+repository: https://tailscale.com/docs
+
+source:
+  type: page-list
+  url: https://tailscale.com/docs/llms.txt

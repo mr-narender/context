@@ -1,0 +1,8 @@
+name: "nginx"
+description: "NGINX admin guide: web server, reverse proxy, load balancer, TLS"
+repository: https://github.com/nginx/nginx
+
+source:
+  type: git
+  url: https://github.com/nginx/documentation
+  docs_path: content/nginx/admin-guide

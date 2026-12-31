@@ -1,0 +1,17 @@
+name: "cloudflare-api"
+description: "Cloudflare REST API reference: DNS, zones, Workers, R2, Zero Trust, email"
+repository: https://developers.cloudflare.com/api/
+
+source:
+  type: page-list
+  url: https://developers.cloudflare.com/api/sitemap-0.xml
+  suffix: /index.md
+  max_pages: 4000
+  # The other pages only list these.
+  include_paths:
+    - "api/**/methods/**"
+  exclude_paths:
+    - "api/radar/**"
+    - "api/cloudforce-one/**"
+    - "api/magic-*/**"
+    - "api/email-security/**"
