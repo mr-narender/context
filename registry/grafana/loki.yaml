@@ -1,0 +1,8 @@
+name: "loki"
+description: "Grafana Loki logs"
+repository: https://github.com/grafana/loki
+
+source:
+  type: git
+  url: https://github.com/grafana/loki
+  docs_path: docs/sources

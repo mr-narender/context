@@ -1,0 +1,8 @@
+name: "apple-widgetkit"
+description: "Apple WidgetKit"
+repository: https://developer.apple.com/documentation/widgetkit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/widgetkit
+  suffix: .md

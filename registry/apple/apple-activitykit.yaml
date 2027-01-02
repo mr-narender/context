@@ -1,0 +1,8 @@
+name: "apple-activitykit"
+description: "Apple ActivityKit Live Activities"
+repository: https://developer.apple.com/documentation/activitykit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/activitykit
+  suffix: .md

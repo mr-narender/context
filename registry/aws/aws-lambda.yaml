@@ -1,0 +1,7 @@
+name: "aws-lambda"
+description: "AWS Lambda functions"
+repository: https://docs.aws.amazon.com/lambda/latest/dg
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/lambda/latest/dg/llms.txt

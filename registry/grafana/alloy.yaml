@@ -1,0 +1,8 @@
+name: "alloy"
+description: "Grafana Alloy telemetry collector (OpenTelemetry, Prometheus, Loki)"
+repository: https://github.com/grafana/alloy
+
+source:
+  type: git
+  url: https://github.com/grafana/alloy
+  docs_path: docs/sources

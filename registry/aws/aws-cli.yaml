@@ -1,0 +1,7 @@
+name: "aws-cli"
+description: "AWS CLI user guide"
+repository: https://docs.aws.amazon.com/cli/latest/userguide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/cli/latest/userguide/llms.txt

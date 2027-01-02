@@ -1,0 +1,12 @@
+name: "android-play-billing"
+description: "Google Play Billing Library"
+repository: https://developer.android.com/google/play/billing
+
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt
+  include_paths:
+    - "google/play/billing"
+    - "google/play/billing/**"
+    - "reference/com/android/billingclient/**"

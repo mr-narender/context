@@ -1,0 +1,8 @@
+name: "apple-uikit"
+description: "Apple UIKit"
+repository: https://developer.apple.com/documentation/uikit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/uikit
+  suffix: .md

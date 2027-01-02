@@ -1,0 +1,8 @@
+name: "tauri"
+description: "Tauri desktop and mobile apps"
+repository: https://github.com/tauri-apps/tauri-docs
+
+source:
+  type: git
+  url: https://github.com/tauri-apps/tauri-docs
+  docs_path: src/content/docs

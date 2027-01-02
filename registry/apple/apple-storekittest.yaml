@@ -1,0 +1,8 @@
+name: "apple-storekittest"
+description: "Apple StoreKit Test"
+repository: https://developer.apple.com/documentation/storekittest
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/storekittest
+  suffix: .md

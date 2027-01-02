@@ -1,0 +1,12 @@
+name: "wear-os"
+description: "Wear OS"
+repository: https://developer.android.com/training/wearables
+
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt
+  include_paths:
+    - "reference/kotlin/androidx/wear/**"
+    - "training/wearables"
+    - "training/wearables/**"

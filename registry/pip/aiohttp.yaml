@@ -1,0 +1,8 @@
+name: "aiohttp"
+description: "Asynchronous HTTP client and server for Python"
+repository: https://github.com/aio-libs/aiohttp
+
+source:
+  type: git
+  url: https://github.com/aio-libs/aiohttp
+  docs_path: docs

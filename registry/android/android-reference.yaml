@@ -1,0 +1,11 @@
+name: "android-reference"
+description: "Android platform API reference"
+repository: https://developer.android.com/reference
+
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt
+  include_paths:
+    - "reference/android/**"
+  max_pages: 6000

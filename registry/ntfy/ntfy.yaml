@@ -1,0 +1,8 @@
+name: "ntfy"
+description: "ntfy push notifications"
+repository: https://github.com/binwiederhier/ntfy
+
+source:
+  type: git
+  url: https://github.com/binwiederhier/ntfy
+  docs_path: docs

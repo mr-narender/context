@@ -1,0 +1,8 @@
+name: "elasticsearch-python"
+description: "Elasticsearch Python client"
+repository: https://github.com/elastic/elasticsearch-py
+
+source:
+  type: git
+  url: https://github.com/elastic/elasticsearch-py
+  docs_path: docs

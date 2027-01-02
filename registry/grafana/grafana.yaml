@@ -1,0 +1,8 @@
+name: "grafana"
+description: "Grafana"
+repository: https://github.com/grafana/grafana
+
+source:
+  type: git
+  url: https://github.com/grafana/grafana
+  docs_path: docs/sources

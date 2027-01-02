@@ -1,0 +1,8 @@
+name: "apple-watchconnectivity"
+description: "Apple Watch Connectivity"
+repository: https://developer.apple.com/documentation/watchconnectivity
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/watchconnectivity
+  suffix: .md

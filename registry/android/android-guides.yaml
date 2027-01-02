@@ -1,0 +1,25 @@
+name: "android-guides"
+description: "Android developer guides"
+repository: https://developer.android.com/guide
+
+source:
+  type: page-list
+  url: https://developer.android.com/sitemap.xml
+  suffix: .md.txt
+  include_paths:
+    - "develop/**"
+    - "guide/**"
+    - "training/**"
+    - "topic/**"
+    - "identity/**"
+    - "privacy-and-security/**"
+    - "build/**"
+    - "health-and-fitness/**"
+    - "google/play/**"
+    - "media/**"
+    - "about/versions/**"
+    - "ai/**"
+  exclude_paths:
+    - "develop/xr/**"
+    - "google/play/billing/**"
+  max_pages: 4000

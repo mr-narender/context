@@ -1,0 +1,7 @@
+name: "aws-cloudfront"
+description: "AWS CloudFront CDN"
+repository: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/llms.txt

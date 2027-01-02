@@ -24,7 +24,11 @@ export function resolveBuildSource(
   }
   return {
     ...entry.source,
-    url: resolveUrl(entry.source.url, version),
+    // An HTML index checks and fills in its own version directory.
+    url:
+      entry.source.type === "html-index"
+        ? entry.source.url
+        : resolveUrl(entry.source.url, version),
     ...(entry.source.type === "zip" && entry.source.docs_path
       ? { docs_path: resolveUrl(entry.source.docs_path, version) }
       : {}),

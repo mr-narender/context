@@ -1,0 +1,8 @@
+name: "apple-photokit"
+description: "Apple PhotoKit"
+repository: https://developer.apple.com/documentation/photokit
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/photokit
+  suffix: .md

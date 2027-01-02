@@ -1,0 +1,9 @@
+name: "apple-appstoreconnectapi"
+description: "Apple App Store Connect API"
+repository: https://developer.apple.com/documentation/appstoreconnectapi
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/appstoreconnectapi
+  suffix: .md
+  max_pages: 8000

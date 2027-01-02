@@ -1,0 +1,17 @@
+name: "redis"
+description: "Redis commands, data types and clients"
+repository: https://github.com/redis/docs
+
+source:
+  type: git
+  url: https://github.com/redis/docs
+  docs_path: content
+  exclude_paths:
+    - "operate/rs/**"
+    - "operate/rc/**"
+    - "operate/kubernetes/**"
+    - "operate/iris/**"
+    - "integrate/**"
+    - "embeds/**"
+    - "develop/ai/**"
+    - "develop/use-cases/**"

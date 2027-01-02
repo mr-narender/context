@@ -1,0 +1,11 @@
+name: "postgresql"
+description: "PostgreSQL database"
+repository: https://www.postgresql.org/docs/
+
+versions:
+  - versions: ["18"]
+    source:
+      type: html-index
+      url: "https://www.postgresql.org/docs/{version}/bookindex.html"
+      exclude_paths:
+        - "release*.html"

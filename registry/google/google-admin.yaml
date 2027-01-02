@@ -1,0 +1,7 @@
+name: "google-admin"
+description: "Google Workspace Admin SDK"
+repository: https://developers.google.com/workspace/admin
+
+source:
+  type: page-list
+  url: https://developers.google.com/workspace/admin/llms.txt

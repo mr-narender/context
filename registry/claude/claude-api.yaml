@@ -1,0 +1,7 @@
+name: "claude-api"
+description: "Claude API and platform"
+repository: https://platform.claude.com/docs
+
+source:
+  type: page-list
+  url: https://platform.claude.com/llms.txt

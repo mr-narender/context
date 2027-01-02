@@ -1,0 +1,8 @@
+name: "open-webui"
+description: "Open WebUI"
+repository: https://github.com/open-webui/docs
+
+source:
+  type: git
+  url: https://github.com/open-webui/docs
+  docs_path: docs

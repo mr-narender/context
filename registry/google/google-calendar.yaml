@@ -1,0 +1,7 @@
+name: "google-calendar"
+description: "Google Calendar API"
+repository: https://developers.google.com/workspace/calendar
+
+source:
+  type: page-list
+  url: https://developers.google.com/workspace/calendar/llms.txt

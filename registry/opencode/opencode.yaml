@@ -1,0 +1,10 @@
+name: "opencode"
+description: "OpenCode agent"
+repository: https://github.com/anomalyco/opencode
+
+source:
+  type: git
+  url: https://github.com/anomalyco/opencode
+  docs_path: services/site/src/docs/content
+  exclude_paths:
+    - "*/**"

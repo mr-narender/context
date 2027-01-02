@@ -1,0 +1,11 @@
+name: "websockets"
+description: "WebSocket servers and clients in Python"
+repository: https://github.com/python-websockets/websockets
+
+source:
+  type: git
+  url: https://github.com/python-websockets/websockets
+  docs_path: docs
+  exclude_paths:
+    - "project/**"
+    - "reference/legacy/**"

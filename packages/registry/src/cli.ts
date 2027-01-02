@@ -6,7 +6,7 @@
  */
 
 import { mkdirSync, mkdtempSync, renameSync, rmSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, join, relative, resolve, sep } from "node:path";
 import {
   type IngestionDiagnostic,
   IngestionError,
@@ -19,10 +19,13 @@ import {
   buildUnversioned,
   MissingSourceRefError,
 } from "./build.js";
+import { keepPackage, reusePackage } from "./cache.js";
 import {
   isExplicitVersionEntry,
   isVersioned,
   listDefinitions,
+  loadDefinition,
+  type PackageDefinition,
 } from "./definition.js";
 import { formatBuilt } from "./format.js";
 import {
@@ -172,6 +175,100 @@ program
       if (stagingDirectory)
         rmSync(stagingDirectory, { recursive: true, force: true });
     }
+  });
+
+/** Build the newest version; it may have no Git tag yet, so fall back to older ones. */
+async function buildNewest(
+  def: PackageDefinition,
+  output: string,
+  previous?: string,
+): Promise<void> {
+  let lastError: unknown = new Error("no version found");
+  for (const { version } of await discoverVersions(def, { latest: 3 })) {
+    try {
+      if (previous && (await reusePackage(def, version, previous, output))) {
+        console.log(`Unchanged ${def.registry}/${def.name}@${version}`);
+        return;
+      }
+      const result = isVersioned(def)
+        ? await buildFromDefinition(def, version, output)
+        : await buildUnversioned(def, output);
+      console.log(
+        `Built ${def.registry}/${def.name}@${version} (${formatBuilt(result)})`,
+      );
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
+program
+  .command("build-all")
+  .description("Build the newest version of every definition into one folder")
+  .option("--dir <path>", "Registry directory", DEFAULT_REGISTRY_DIR)
+  .option("--output <path>", "Output directory", "./dist-packages")
+  .option("--only <text>", "Only definitions whose registry/name contains this")
+  .option("--files <paths...>", "Only these definition files (absolute)")
+  .option("--allow-failures <count>", "Failed definitions to tolerate", "0")
+  .option(
+    "--previous <path>",
+    "Packages of an earlier build: unchanged ones are used again, and one is kept when its source is down",
+  )
+  .action(async (opts) => {
+    mkdirSync(opts.output, { recursive: true });
+    const definitions: PackageDefinition[] = opts.files
+      ? opts.files.map((file: string) => {
+          const [manager = ""] = relative(opts.dir, file).split(sep);
+          return loadDefinition(file, join(opts.dir, manager));
+        })
+      : listDefinitions(opts.dir).filter(
+          (d) => !opts.only || `${d.registry}/${d.name}`.includes(opts.only),
+        );
+    // One folder is mostly one vendor, and pages of one vendor are paced. Taking
+    // the folders in turn keeps all workers from waiting for the same site.
+    const taken = new Map<string, number>();
+    const queue = definitions
+      .map((def) => {
+        const turn = taken.get(def.registry) ?? 0;
+        taken.set(def.registry, turn + 1);
+        return { def, turn };
+      })
+      .sort((a, b) => a.turn - b.turn)
+      .map(({ def }) => def);
+    const buildAll = async (pending: PackageDefinition[]) => {
+      const failed: PackageDefinition[] = [];
+      const worker = async () => {
+        for (let def = pending.shift(); def; def = pending.shift()) {
+          try {
+            await buildNewest(def, opts.output, opts.previous);
+          } catch (error) {
+            failed.push(def);
+            console.error(
+              `FAILED ${def.registry}/${def.name}: ${error instanceof Error ? error.message : error}`,
+            );
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: 8 }, worker));
+      return failed;
+    };
+    let failures = await buildAll(queue);
+    if (failures.length > 0) {
+      // A site that was down at the start is often back once the rest is built.
+      console.log(`Trying ${failures.length} failed definitions again`);
+      failures = await buildAll(failures);
+    }
+    // A kept package still counts as failed: many at once mean something is wrong here.
+    for (const def of opts.previous ? failures : []) {
+      const file = keepPackage(def, opts.previous, opts.output);
+      if (file) console.log(`KEPT the docs of the earlier build: ${file}`);
+    }
+    console.log(
+      `Built ${definitions.length - failures.length} of ${definitions.length}`,
+    );
+    if (failures.length > Number(opts.allowFailures)) process.exitCode = 1;
   });
 
 program

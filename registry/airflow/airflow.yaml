@@ -1,0 +1,8 @@
+name: "airflow"
+description: "Apache Airflow"
+repository: https://github.com/apache/airflow
+
+source:
+  type: git
+  url: https://github.com/apache/airflow
+  docs_path: airflow-core/docs

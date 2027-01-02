@@ -1,0 +1,8 @@
+name: "apple-foundationmodels"
+description: "Apple Foundation Models on-device AI"
+repository: https://developer.apple.com/documentation/foundationmodels
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/foundationmodels
+  suffix: .md

@@ -1,0 +1,8 @@
+name: "retrofit"
+description: "Retrofit HTTP client for Android and Java"
+repository: https://github.com/square/retrofit
+
+source:
+  type: git
+  url: https://github.com/square/retrofit
+  docs_path: website/src/content

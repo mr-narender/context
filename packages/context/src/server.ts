@@ -12,10 +12,15 @@ import {
   GET_DOCS_DESCRIPTION,
   GET_DOCS_LIBRARY_DESCRIPTION,
   GET_DOCS_TOPIC_DESCRIPTION,
+  LOCKED_GET_DOCS_DESCRIPTION,
+  LOCKED_LIBRARY_DESCRIPTION,
   MISSING_PACKAGE_GUIDANCE,
   NO_DOCUMENTATION_FOUND_MESSAGE,
+  NO_MATCH_NEXT,
+  NOT_AVAILABLE_NEXT,
   SEARCH_PACKAGES_DESCRIPTION,
   SEARCH_PACKAGES_NAME_DESCRIPTION,
+  SIMILAR_NEXT,
 } from "./guidance.js";
 import { type SearchResult, search } from "./search.js";
 import {
@@ -199,6 +204,12 @@ export class ContextServer {
       return z.string().describe(GET_DOCS_LIBRARY_DESCRIPTION);
     }
 
+    // An enum would reject an unknown name before we can answer `not_available`,
+    // and a visible list makes agents skip us without asking.
+    if (this.allowedLibraries) {
+      return z.string().describe(LOCKED_LIBRARY_DESCRIPTION);
+    }
+
     const libraryEnum = packages.map(packageKey);
     return z
       .enum(libraryEnum as [string, ...string[]])
@@ -264,7 +275,9 @@ export class ContextServer {
     this.getDocsRegistration = this.mcp.registerTool(
       "get_docs",
       {
-        description: GET_DOCS_DESCRIPTION,
+        description: this.allowedLibraries
+          ? LOCKED_GET_DOCS_DESCRIPTION
+          : GET_DOCS_DESCRIPTION,
         inputSchema: paramsSchema,
       },
       callback,
@@ -293,7 +306,31 @@ export class ContextServer {
     topic: string,
   ): { content: { type: "text"; text: string }[] } {
     const packages = this.visiblePackages();
-    const pkg = packages.find((p) => packageKey(p) === library);
+    const locked = this.allowedLibraries !== undefined;
+    const pkg =
+      packages.find((p) => packageKey(p) === library) ??
+      (locked ? packages.find((p) => p.name === library) : undefined);
+
+    if (!pkg && locked) {
+      const similar = similarLibraries(library, packages);
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify({
+              status: "not_available",
+              library,
+              ...(similar.length > 0
+                ? { next: SIMILAR_NEXT, similar }
+                : {
+                    next: NOT_AVAILABLE_NEXT,
+                    available: [...new Set(packages.map((p) => p.name))],
+                  }),
+            }),
+          },
+        ],
+      };
+    }
 
     if (!pkg) {
       return {
@@ -326,7 +363,7 @@ export class ContextServer {
     try {
       const result = search(db, topic);
       return {
-        content: [{ type: "text", text: formatSearchResult(result) }],
+        content: [{ type: "text", text: formatSearchResult(result, locked) }],
       };
     } finally {
       db.close();
@@ -462,19 +499,38 @@ export class ContextServer {
   }
 }
 
-function formatSearchResult(result: SearchResult): string {
-  if (result.results.length === 0) {
+/** Installed names that share the asked name's words, for example `lambda` and `aws-lambda`. */
+function similarLibraries(library: string, packages: PackageInfo[]): string[] {
+  const words = (name: string): string[] =>
+    name.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const asked = words(library.replace(/(?<=.)@.*$/, ""));
+  if (asked.length === 0) return [];
+  return packages
+    .filter((p) => {
+      const has = words(p.name);
+      return asked.every((w) => has.includes(w));
+    })
+    .slice(0, 10)
+    .map(packageKey);
+}
+
+function formatSearchResult(result: SearchResult, locked: boolean): string {
+  const { library, version, results } = result;
+  if (locked) {
+    return JSON.stringify(
+      results.length > 0
+        ? { status: "found", library, version, results }
+        : { status: "no_match", library, version, next: NO_MATCH_NEXT },
+    );
+  }
+  if (results.length === 0) {
     return JSON.stringify({
-      library: result.library,
-      version: result.version,
+      library,
+      version,
       results: [],
       message: NO_DOCUMENTATION_FOUND_MESSAGE,
     });
   }
 
-  return JSON.stringify({
-    library: result.library,
-    version: result.version,
-    results: result.results,
-  });
+  return JSON.stringify({ library, version, results });
 }

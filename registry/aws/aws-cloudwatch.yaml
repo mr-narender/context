@@ -1,0 +1,7 @@
+name: "aws-cloudwatch"
+description: "AWS CloudWatch metrics and alarms"
+repository: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring
+
+source:
+  type: page-list
+  url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/llms.txt

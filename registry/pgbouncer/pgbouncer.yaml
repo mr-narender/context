@@ -1,0 +1,8 @@
+name: "pgbouncer"
+description: "PgBouncer connection pooler for PostgreSQL"
+repository: https://github.com/pgbouncer/pgbouncer
+
+source:
+  type: git
+  url: https://github.com/pgbouncer/pgbouncer
+  docs_path: doc

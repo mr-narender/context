@@ -1,0 +1,8 @@
+name: "apple-xctest"
+description: "Apple XCTest"
+repository: https://developer.apple.com/documentation/xctest
+
+source:
+  type: page-list
+  url: https://developer.apple.com/tutorials/data/index/xctest
+  suffix: .md

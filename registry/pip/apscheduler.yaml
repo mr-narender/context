@@ -1,0 +1,8 @@
+name: "apscheduler"
+description: "APScheduler"
+repository: https://github.com/agronholm/apscheduler
+
+source:
+  type: git
+  url: https://github.com/agronholm/apscheduler
+  docs_path: docs

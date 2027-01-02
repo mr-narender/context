@@ -1,0 +1,8 @@
+name: "tokio"
+description: "Tokio async runtime"
+repository: https://github.com/tokio-rs/website
+
+source:
+  type: git
+  url: https://github.com/tokio-rs/website
+  docs_path: content

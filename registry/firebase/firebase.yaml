@@ -1,0 +1,10 @@
+name: "firebase"
+description: "Firebase guides"
+repository: https://firebase.google.com/docs
+
+source:
+  type: page-list
+  url: https://firebase.google.com/docs/llms.txt
+  exclude_paths:
+    - "docs/reference/**"
+    - "docs/*/reference/**"

@@ -41,6 +41,9 @@ export function createBuildFingerprint(
     lang: source.type === "git" ? (source.lang ?? "en") : undefined,
     max_pages:
       source.type === "html-index" ? (source.max_pages ?? 2000) : undefined,
+    ...(source.type === "page-list"
+      ? { include_paths: source.include_paths, suffix: source.suffix }
+      : {}),
   };
   // A ZIP release is content-addressed: the same version can serve different
   // bytes, so the archive digest is the revision that invalidates a build.
